@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --bg-0: #eef6ff;
+  --bg-1: #cfe6ff;
+  --bg-2: #8ec5ff;
+  --card: rgba(255, 255, 255, 0.82);
+  --text: #0f172a;
+  --muted: #334155;
+  --accent: #1d4ed8;
+  --accent-2: #3b82f6;
+  --border: rgba(15, 23, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  background: radial-gradient(circle at 15% 10%, var(--bg-2), transparent 45%),
+    linear-gradient(135deg, var(--bg-0), var(--bg-1));
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  overflow-x: hidden;
+}
+
+.card {
+  width: min(780px, 100%);
+  background: var(--card);
+  backdrop-filter: blur(9px);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 50px rgba(29, 78, 216, 0.2);
+  padding: 1.5rem;
+  animation: rise 550ms ease-out both;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+button,
+input {
+  padding: 0.62rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+
+input {
+  width: 100%;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+pre {
+  margin-top: 0.75rem;
+  background: #f5f9ff;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  border-radius: 8px;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  min-height: 74px;
+}
+
+section {
+  margin-top: 1rem;
+  padding: 0.7rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+  animation: fadeIn 700ms ease both;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+}
+
+.bg-orb {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(32px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.orb-a {
+  top: -90px;
+  left: -80px;
+  background: #1d4ed8;
+}
+
+.orb-b {
+  bottom: -120px;
+  right: -80px;
+  background: #bfdbfe;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
